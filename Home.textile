@@ -18,20 +18,20 @@ p. The robustness, flexibility, and scaling properties of this architecture make
 
 h2. Open-source PIM Implementations
 
-* The USC pimd (this version), a stand-alone PIM-SM daemon, http://github.com/troglobit/pimd/
+* "The USC pimd":http://github.com/troglobit/pimd/ (this version), a stand-alone PIM-SM daemon
 * The PIM-SM GateD implementation from ISI.
 * The PIM-DM GateD implementation from the University of Oregon.
-* The pimd-dense University of Oregon standalone implementation: ftp
-* The PIM-SM implementation from the XORP project: http://www.xorp.org/ 
-* pim6sd - http://clarinet.u-strasbg.fr/~hoerdt/dev/pim6sd_linux/
-* qpimpd - The upcoming quagga (zebra) pimd, https://savannah.nongnu.org/projects/qpimd
+* The pimd-dense University of Oregon standalone implementation
+* The PIM-SM implementation from "the XORP project":http://www.xorp.org/
+* "pim6sd":http://clarinet.u-strasbg.fr/~hoerdt/dev/pim6sd_linux/
+* The upcoming "quagga":http://www.quagga.net (zebra) pimd, "qpimpd":https://savannah.nongnu.org/projects/qpimd
 
 h2. Mailing Lists
 
 p. The following mailing list is directly related to PIM:
 * pim@ietf.org: the IETF PIM Working Group mailing list.
-* To subscribe/unsubscribe, https://www.ietf.org/mailman/listinfo/pim/
-* Archives http://www.ietf.org/mail-archive/web/pim/current/maillist.html
+* To subscribe/unsubscribe, "https://www.ietf.org/mailman/listinfo/pim/":https://www.ietf.org/mailman/listinfo/pim/
+* Archives available at "http://www.ietf.org/mail-archive/web/pim/current/maillist.html":http://www.ietf.org/mail-archive/web/pim/current/maillist.html
 
 h2. Other Related sites
 
