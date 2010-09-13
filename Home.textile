@@ -21,10 +21,10 @@ h2. Open-source PIM Implementations
 * "The USC pimd":http://github.com/troglobit/pimd/ (this version), a stand-alone PIM-SM daemon
 * The PIM-SM GateD implementation from ISI.
 * The PIM-DM GateD implementation from the University of Oregon.
-* The pimd-dense University of Oregon standalone implementation
+* "The pimd-dense":http://antc.uoregon.edu/PIMDM/pimd-dense.html University of Oregon standalone implementation, based on the USC pimd.
 * The PIM-SM implementation from "the XORP project":http://www.xorp.org/
-* "pim6sd":http://clarinet.u-strasbg.fr/~hoerdt/dev/pim6sd_linux/
-* The upcoming "quagga":http://www.quagga.net (zebra) pimd, "qpimpd":https://savannah.nongnu.org/projects/qpimd
+* The PIM IPv6 pim6sd:http://clarinet.u-strasbg.fr/~hoerdt/dev/pim6sd_linux/ by Mickael Hoerdt at LSIIT Laboratory, based on the USC pimd.
+* The upcoming "quagga":http://www.quagga.net PIM-SM, "qpimpd":https://savannah.nongnu.org/projects/qpimd
 
 h2. Mailing Lists
 
