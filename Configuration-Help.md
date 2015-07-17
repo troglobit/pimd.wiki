@@ -1,6 +1,13 @@
 This text is taken from README.config for pimd, the PIM multicast daemon.
 
-## Configuring GRE tunnels for multicast routing
+## Table of Contents
+
+* [Using GRE Tunnels for Multicast Routing]()
+  * [GRE Tunnel Between Two Machines]()
+  * [GRE Tunnel with Three Machines]()
+* [The pimd.conf FAQ]()
+
+## Using GRE Tunnels for Multicast Routing
 Based on information contributed by Hiroyuki Komatsu <mailto:komatsu@taiyaki.org>
 
 If you are configuring the particular gre interfaces for first time,
@@ -8,7 +15,9 @@ ignore the errors after `ip link set gre1 down` and `ip tunnel del gre1`
 
 On Debian GNU/Linux try the following:
 
-### GRE tunnel between two machines (host 11.11.11.11 and 33.33.33.33)
+### GRE Tunnel Between Two Machines
+
+This sets up a GRE tunnel between hosts 11.11.11.11 and 33.33.33.33.
 
       Physical interfaces:    [11.11.11.11]         [33.33.33.33]
       GRE tunnel:              22.22.22.11 <-------> 22.22.22.33
@@ -31,7 +40,7 @@ On Debian GNU/Linux try the following:
       ip addr add 22.22.22.33/24 peer 22.22.22.11/24 dev gre1
       ip link set gre1 up multicast on
 
-### GRE tunnels with three machines
+### GRE Tunnels with Three Machines
 
 > STOP!!!STOP!!!STOP!!!STOP!!!STOP!!!STOP!!!STOP!!!STOP!!!STOP!!!STOP!!!
 > 
@@ -75,7 +84,7 @@ On Debian GNU/Linux try the following:
       route add -net 44.44.44.0 netmask 255.255.255.0 gw 22.22.22.33 gre1
 
 
-## Configuring pimd
+## The pimd.conf FAQ
 
 For a complete list of all available options, see `pimd.conf` and the man page.
 
