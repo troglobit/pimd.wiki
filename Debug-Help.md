@@ -5,46 +5,52 @@ This text contains some hints how to debug your multicast routing.
    two routers in the middle, the TTL of the data packets transmitted
    by the sender must be at least 3.
 
-2. Before you start the multicast routing daemon
- - Check the kernel config, the following settings should be activated:
+2. Make sure the receiver sends IGMP join (membership report) for the
+   group(s) it want to receive.  Use tcpdump on the router closest to
+   the receiver to make sure.  Sometimes buggy IGMP snooping switches,
+   or cloud provider networks, filter out multicast in general, in all
+   control traffic (IGMP/PIM) in particular.
 
-          CONFIG_IP_MROUTE=y
-          CONFIG_IP_PIMSM_V1=y
-          CONFIG_IP_PIMSM_V2=y
+3. Before you start the multicast routing daemon
+   - Verify the kernel config, the following settings should be activated:
 
- - Check the list of multicast capable interfaces:
+            CONFIG_IP_MROUTE=y
+            CONFIG_IP_PIMSM_V1=y
+            CONFIG_IP_PIMSM_V2=y
 
-          cat /proc/net/dev_mcast
+   - Check the list of multicast capable interfaces:
 
- - Start the multicast routing daemon in debug mode, e.g. `pimd -d all`
+            cat /proc/net/dev_mcast
 
-3. After you start the multicast routing daemon
- - Are the multicast VIFs correctly installed in the kernel:
+   - Start the multicast routing daemon in debug mode, e.g. `pimd -d all`
 
-          cat /proc/net/ip_mr_vif
+4. After you start the multicast routing daemon
+   - Are the multicast VIFs correctly installed in the kernel:
 
- - Is multicast forwarding enabled on those VIFs:
+            cat /proc/net/ip_mr_vif
 
-          cat /proc/sys/net/ipv4/conf/eth0/mc_forwarding
+   - Is multicast forwarding enabled on those VIFs:
+
+            cat /proc/sys/net/ipv4/conf/eth0/mc_forwarding
 
        for each of the enabled interfaces. If it returns zero, the multicast
        forwarding on that interface is not working.
 
- - Is the PIM multicast routing daemon exchanging PIM HELLO messages with
-   its neighbors?  Look into the debug messages output; if necessary, use
-   tcpdump as well.
+   - Is the PIM multicast routing daemon exchanging PIM HELLO messages with
+     its neighbors?  Look into the debug messages output; if necessary, use
+     tcpdump as well.
 
- - Are the Bootpstrap messages received by all PIM-SM daemons?
+   - Are the Bootpstrap messages received by all PIM-SM daemons?
 
- - If a Bootstrap message is received, is it accepted, or is it
-   rejected because of a wrong iif?
+   - If a Bootstrap message is received, is it accepted, or is it
+     rejected because of a wrong iif?
 
- - After a while, does the Cand-RP set contain the set of RPs?
+   - After a while, does the Cand-RP set contain the set of RPs?
 
- - After the first multicast packets are received, is there a `CACHE_MISS`
-   signal from the kernel to the user-level daemon?
+   - After the first multicast packets are received, is there a `CACHE_MISS`
+     signal from the kernel to the user-level daemon?
 
- - After the `CACHE_MISS` signal, are the MFC (Multicast Forwarding Cache)
-   entries installed in the kernel?
+   - After the `CACHE_MISS` signal, are the MFC (Multicast Forwarding Cache)
+     entries installed in the kernel?
 
-          cat /proc/net/ip_mr_cache
+            cat /proc/net/ip_mr_cache
