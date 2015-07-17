@@ -1,12 +1,5 @@
 This text is taken from README.config for pimd, the PIM multicast daemon.
 
-## Table of Contents
-
-* [Using GRE Tunnels for Multicast Routing]()
-  * [GRE Tunnel Between Two Machines]()
-  * [GRE Tunnel with Three Machines]()
-* [The pimd.conf FAQ]()
-
 ## Using GRE Tunnels for Multicast Routing
 Based on information contributed by Hiroyuki Komatsu <mailto:komatsu@taiyaki.org>
 
