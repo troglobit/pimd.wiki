@@ -95,8 +95,8 @@ For a complete list of all available options, see `pimd.conf` and the man page.
    If you want to scope, say, prefixes 238.0.0.0/8 and 239.0.0.0/8, add
    the following lines to `pimd.conf`:
 
-	phyint eth1 scoped 238.0.0.0 masklen 8
-	phyint eth1 scoped 239.0.0.0 masklen 8
+        phyint eth1 scoped 238.0.0.0 masklen 8
+        phyint eth1 scoped 239.0.0.0 masklen 8
 
 4. How to create a scope zone and stop multicast packets for some multicast
    prefix being propagated beyond the boundary of my network?
@@ -104,4 +104,4 @@ For a complete list of all available options, see `pimd.conf` and the man page.
    Add scoping filters on your border routers for each prefix you want
    to scope. E.g.:
 
-	phyint eth1 scoped 239.0.0.0 masklen 8
+        phyint eth1 scoped 239.0.0.0 masklen 8
